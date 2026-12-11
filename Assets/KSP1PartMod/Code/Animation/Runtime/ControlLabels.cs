@@ -18,7 +18,7 @@ namespace KSP1PartMod.Animation.Runtime
             || kind == EntryKind.Color || kind == EntryKind.Group
             || kind == EntryKind.EngineDeploy || kind == EntryKind.DecouplerClip || kind == EntryKind.ScienceToggle
             || kind == EntryKind.LandingBag || kind == EntryKind.AccelSpring || kind == EntryKind.Shroud
-            || kind == EntryKind.Structure;
+            || kind == EntryKind.Structure || kind == EntryKind.Servo;
 
         /// <summary>Buttons that exist in the editor only (KSP1 editor events): no action-group action. The shroud's
         /// hide/show toggle is one (KSP1 <c>ModuleJettison</c>, editor only).</summary>

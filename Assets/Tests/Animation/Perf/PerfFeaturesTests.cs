@@ -31,10 +31,10 @@ namespace KSP1PartMod.Tests.Animation.Perf
             CollectionAssert.AreEquivalent(new[]
             {
                 EntryKind.EngineDeploy, EntryKind.EngineMode, EntryKind.LookAt, EntryKind.DecouplerClip, EntryKind.RcsGlow,
-                EntryKind.RcsEmissive, EntryKind.MeshHider, EntryKind.ScienceToggle, EntryKind.AccelSpring, EntryKind.LandingBag,
+                EntryKind.RcsEmissive, EntryKind.MeshHider, EntryKind.ScienceToggle, EntryKind.AccelSpring, EntryKind.LandingBag, EntryKind.Servo,
             }, KindsOf(PerfFeature.Plugins));
             CollectionAssert.AreEquivalent(new[] { EntryKind.Shroud, EntryKind.Structure }, KindsOf(PerfFeature.Shrouds));
-            Assert.AreEqual(23, Enum.GetValues(typeof(EntryKind)).Length);
+            Assert.AreEqual(24, Enum.GetValues(typeof(EntryKind)).Length);
         }
 
         /// <summary>The runtime's form (resolved once per entry at bind): every kind as <see cref="PerfFeatures.Of"/>, and an

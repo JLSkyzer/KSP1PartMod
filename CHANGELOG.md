@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.20.0 - 2026-12-11
+
+- **Visual robotics** (`ksp1_servos`, default true). KSP1's robotic servos (`ModuleRoboticServoHinge`, `ModuleRoboticRotationServo`, `ModuleRoboticServoPiston`, `ModuleRoboticServoRotor`: 28 modules in the installed Breaking Ground and Bluedog_DB parts) have no KSP2 equivalent: Redux imports them as plain parts. Their moving transform now turns, slides or spins when toggled (PAM button and action group): a hinge or rotation servo to `targetAngle`, else its soft limit; a piston to its soft extension; a rotor spins at `rpmLimit`, capped at 120 rpm. Speeds are the mod's choice (30 degrees per second, 0.3 m/s), capped by the cfg's maximum. The state is saved.
+- **Limit**: a picture only. A KSP2 vessel is one rigid body with no joints, and the parts attached to a moving side cannot follow it, so a servo with a part on one of its `servoAttachNodes` stays at rest and shows no button. No electricity is used, no force is applied, and the KAL controller does nothing.
+- Not verified in game yet: the axis each servo turns about is read from `mainAxis` in the moving transform's own frame, which is an assumption.
+
 ## 0.19.0 - 2026-11-20
 
 - **Launch clamps** (`ksp1_launch_clamps`, default true). Redux knows the KSP1 `LaunchClamp` module only for its staging icon: the part had no module at all, so it stayed welded to the rocket, its stage released nothing and it flew with the rocket. It is now KSP2's `Module_Decouple` (omni decoupler on the part's surface node, `srfAttach`, stageable, ejection force 0: KSP1's clamp does not push). 7 installed cfg files (the stock TT-18, six Bluedog_DB clamps and towers). A part that already has a decoupler gets nothing more (noted). Summary line `[KSP1PartMod] native: launch clamps: n part(s) got Module_Decouple`.

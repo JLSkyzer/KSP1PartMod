@@ -414,9 +414,10 @@ namespace KSP1PartMod.Tests.Animation.Cfg
 
         [Test] public void EntryKind_Shroud_IsAppended_BeforeStructure()
         {
-            var kinds = System.Enum.GetValues(typeof(EntryKind)).Cast<EntryKind>().OrderBy(k => (int)k).ToArray();
-            Assert.AreEqual(EntryKind.Shroud, kinds[kinds.Length - 2], "Structure (0.17.0) was appended after it");
-            Assert.AreEqual(EntryKind.Structure, kinds[kinds.Length - 1]);
+            // Structure (0.17.0) and Servo (0.20.0) were appended after it.
+            Assert.AreEqual((int)EntryKind.LandingBag + 1, (int)EntryKind.Shroud);
+            Assert.AreEqual((int)EntryKind.Shroud + 1, (int)EntryKind.Structure);
+            Assert.AreEqual((int)EntryKind.Structure + 1, (int)EntryKind.Servo);
         }
 
         [Test] public void NewFields_HaveKsp1Defaults()

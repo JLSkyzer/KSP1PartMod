@@ -222,6 +222,7 @@ namespace KSP1PartMod.Game.Animation
             BindVariants();
             ResolveShrouds();
             ResolveStructures();
+            ResolveServos();
             try
             {
                 if (_tracksWanted && !_tracksPending) BindTracks(tracks, generation, inEditor, late: false);
@@ -525,6 +526,10 @@ namespace KSP1PartMod.Game.Animation
                     e.StructureRt.ApplyAll = SetAllStructuresHidden;
                     e.Machine = e.StructureRt.Machine;
                     break; // its root and nodes are resolved once the variants are bound (ResolveStructures)
+                case EntryKind.Servo:
+                    e.ServoRt = new ServoRuntime(def);
+                    e.Machine = e.ServoRt.Machine;
+                    break; // its transform and nodes are resolved once the variants are bound (ResolveServos)
                 case EntryKind.AccelSpring:
                 {
                     if (!StatesOrTracks(e, def.Clip, tracks, false, ref note, out var length)) return null;
@@ -882,6 +887,7 @@ namespace KSP1PartMod.Game.Animation
                     if (!e.Rested) Rest(e);
                     if (e.ShroudRt != null) StepShroud(e, inEditor); // an inactive entry hides its shroud
                     if (e.StructureRt != null) StepStructure(e, inEditor); // and its structure root
+                    if (e.ServoRt != null) StepServo(e, dt, inEditor); // and its servo goes back to rest
                     RefreshControls(e, inEditor);
                     return;
                 }
@@ -1003,6 +1009,9 @@ namespace KSP1PartMod.Game.Animation
                         break;
                     case EntryKind.Structure:
                         StepStructure(e, inEditor);
+                        break;
+                    case EntryKind.Servo:
+                        StepServo(e, dt, inEditor);
                         break;
                     case EntryKind.AccelSpring:
                         e.Spring.Tick(dt, PluginRules.SpringAcceleration(inEditor, e.Accel != null, e.Accel != null ? e.Accel() : 0f));
@@ -1149,6 +1158,7 @@ namespace KSP1PartMod.Game.Animation
                 case EntryKind.GearBridge: return e.ReduxState != null && e.ReduxState.GetValue();
                 case EntryKind.Shroud: return e.ShroudRt.Machine.HideOverride; // "on": the player hid it
                 case EntryKind.Structure: return e.StructureRt.Machine.MeshHidden; // "on": the player hid the structure
+                case EntryKind.Servo: return e.ServoRt.Machine.On;
                 default: return false;
             }
         }
@@ -1184,6 +1194,7 @@ namespace KSP1PartMod.Game.Animation
                     e.ReduxSet(on);
                     return true;
                 case EntryKind.Shroud: return e.ShroudRt.Machine.SetHideOverride(on); // VAB only (ControlLabels.Allowed)
+                case EntryKind.Servo: return e.ServoRt.Machine.Set(on); // refused while a part is attached to it
                 case EntryKind.Structure:
                     if (e.StructureRt.Machine.MeshHidden == on) return false;
                     e.StructureRt.ApplyAll?.Invoke(on); // every structure entry of the part, VAB only
@@ -1201,6 +1212,7 @@ namespace KSP1PartMod.Game.Animation
             if (Inactive(e) || !Allowed(e.Def, inEditor)) return false;
             if (e.ShroudRt != null && e.ShroudRt.Objects == null) return false; // no shroud transform found
             if (e.Def.Kind == EntryKind.Structure && (!e.Def.MeshToggle || e.StructureRt.Root == null)) return false; // one button per part
+            if (e.ServoRt != null && (e.ServoRt.Moving == null || e.ServoRt.Machine.Locked)) return false; // nothing to move, or it carries a part
             if (e.Toggle != null && e.Toggle.IsFixed) return false;
             if (e.Def.Kind == EntryKind.Deploy && !inEditor && !e.Def.Retractable && e.Deploy.State == DeployState.Extended) return false;
             return true;
@@ -1395,6 +1407,8 @@ namespace KSP1PartMod.Game.Animation
             public ShroudRuntime ShroudRt;
             /// <summary>Structure: its machine and root.</summary>
             public StructureRuntime StructureRt;
+            /// <summary>Servo: its machine, moving transform and nodes.</summary>
+            public ServoRuntime ServoRt;
             /// <summary>An engine machine took its flight-start pose (<see cref="PluginRules.StartsNow"/>).</summary>
             public bool Started;
             public Func<ReduxDeployState> ReadDeploy;

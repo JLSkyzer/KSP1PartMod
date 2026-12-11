@@ -9,9 +9,13 @@ namespace KSP1PartMod.Animation.Cfg
     /// plugin modules of <see cref="PluginEntryParser"/> (DeployableEngines, Bluedog_DB, DMagic, FXModuleAnimateRCS).
     /// Shroud (appended, 0.7.0): the jettison shroud of a KSP1 <c>ModuleJettison</c>, see <see cref="ShroudParser"/>.
     /// Structure (appended last, 0.17.0): a <c>ModuleStructuralNode</c> root object shown while a part is attached to one of its
-    /// nodes, see <see cref="StructureParser"/>.</summary>
+    /// nodes, see <see cref="StructureParser"/>.
+    /// Servo (appended last, 0.20.0): a KSP1 robotic servo moved visually, see <see cref="ServoParser"/>.</summary>
     public enum EntryKind { Toggle, Deploy, Gear, Throttle, Heat, Color, Group, AeroGate, GearBridge, ReduxFollower, ChuteFollower,
-        EngineDeploy, EngineMode, LookAt, DecouplerClip, RcsGlow, RcsEmissive, MeshHider, ScienceToggle, AccelSpring, LandingBag, Shroud, Structure }
+        EngineDeploy, EngineMode, LookAt, DecouplerClip, RcsGlow, RcsEmissive, MeshHider, ScienceToggle, AccelSpring, LandingBag, Shroud, Structure, Servo }
+
+    /// <summary>The motion of a Servo entry. Values are only ever appended.</summary>
+    public enum ServoMotion { Hinge, Rotation, Piston, Rotor }
 
     /// <summary>The scalar a Color entry follows besides KSP1's FX setter: None (the toggle, or the setter when
     /// <see cref="AnimEntryDef.ScalarLinked"/>), Ablator (the part's ablator fraction, 0.8.0). Values are only ever appended.</summary>
@@ -149,6 +153,11 @@ namespace KSP1PartMod.Animation.Cfg
         /// <summary>Deploy (0.18.0): the entry of a <c>ModuleDeployableAntenna</c> on a part that has a <c>ModuleDataTransmitter</c>: the
         /// transmitter works only while this entry is extended (see <see cref="KSP1PartMod.Animation.Behaviours.AntennaRules"/>).</summary>
         public bool GatesTransmitter;
+
+        /// <summary>Servo: the motion. The moving transform is <c>TransformNames[0]</c>, the attach nodes it carries are
+        /// <see cref="TargetNames"/>, the axis <see cref="AxisScales"/>, the position the toggle goes to
+        /// <see cref="DeployedPosition"/> (degrees, metres, or rpm for a rotor) and the speed <see cref="Rate"/>.</summary>
+        public ServoMotion Motion;
 
         /// <summary>The B9PartSwitch subtypes that switch this entry's module off (<c>moduleActive = false</c>), one
         /// gate per switch (<see cref="B9GatePlanner"/>); null when no switch does. Any kind.</summary>

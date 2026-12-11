@@ -1,5 +1,4 @@
 using System;
-using KSP.OAB;
 using KSP.Sim;
 using KSP.Sim.Definitions;
 using KSP1PartMod.Animation.Behaviours;
@@ -24,8 +23,7 @@ namespace KSP1PartMod.Game.Animation
             public readonly StructureMachine Machine;
             /// <summary>Null when the root object was not found: the entry does nothing.</summary>
             public GameObject Root;
-            public IObjectAssemblyPartNode[] OabNodes;
-            public AttachNodeData[] FlightNodes;
+            public NodeWatch Nodes;
             public int NodesFound;
             /// <summary>The mesh toggle of the whole part, set at build: every structure entry follows it.</summary>
             public Action<bool> ApplyAll;
@@ -60,31 +58,12 @@ namespace KSP1PartMod.Game.Animation
             var inEditor = PartBackingMode == PartBackingModes.OAB;
             var root = def.TransformNames != null && def.TransformNames.Length > 0 ? def.TransformNames[0] : "";
             var nodes = def.TargetNames ?? new string[0];
-            rt.OabNodes = new IObjectAssemblyPartNode[nodes.Length];
-            rt.FlightNodes = new AttachNodeData[nodes.Length];
+            rt.Nodes = new NodeWatch(nodes);
             rt.Root = FirstNamed(root)?.gameObject;
-            rt.NodesFound = 0;
-            for (var i = 0; i < nodes.Length; i++)
-                if (FindStructureNode(rt, nodes, i, inEditor)) rt.NodesFound++;
+            rt.NodesFound = rt.Nodes.Found(this, inEditor);
             StructureLine(def, StructureLines.Resolved(_name, root, rt.NodesFound, nodes.Length, rt.Root != null), "resolved");
             if (rt.Root != null) AuditProbe.Note("structure_kept");
             else AuditProbe.Note("structure_missing");
-        }
-
-        /// <summary>The node's lookup, cached. True when found.</summary>
-        private bool FindStructureNode(StructureRuntime rt, string[] names, int i, bool inEditor)
-        {
-            if (inEditor)
-            {
-                var node = rt.OabNodes[i];
-                if (node == null || node is UnityEngine.Object o && o == null)
-                    node = rt.OabNodes[i] = OABPart?.FindNodeWithTag(names[i]);
-                return node != null;
-            }
-            if (rt.FlightNodes[i] != null) return true;
-            var model = part != null ? part.Model : null;
-            if (model != null && model.TryGetAttachment(names[i], out var data)) rt.FlightNodes[i] = data;
-            return rt.FlightNodes[i] != null;
         }
 
         // ---------------------------------------------------------------- per frame
@@ -94,14 +73,8 @@ namespace KSP1PartMod.Game.Animation
         private void StepStructure(Entry e, bool inEditor)
         {
             var rt = e.StructureRt;
-            if (rt?.Root == null || rt.OabNodes == null) return;
-            var names = e.Def.TargetNames;
-            var attached = false;
-            for (var i = 0; i < names.Length && !attached; i++)
-            {
-                if (!FindStructureNode(rt, names, i, inEditor)) continue;
-                attached = inEditor ? rt.OabNodes[i].ConnectedPart != null : rt.FlightNodes[i].AttachedPart != null;
-            }
+            if (rt?.Root == null || rt.Nodes == null) return;
+            var attached = rt.Nodes.AnyAttached(this, inEditor);
             var visible = rt.Machine.Step(attached, !Inactive(e));
             if (rt.Root.activeSelf != visible) rt.Root.SetActive(visible);
             var change = rt.Machine.LastChange;

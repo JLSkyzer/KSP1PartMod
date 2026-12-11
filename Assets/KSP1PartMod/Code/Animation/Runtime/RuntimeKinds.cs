@@ -27,6 +27,7 @@ namespace KSP1PartMod.Animation.Runtime
                 case EntryKind.LookAt:
                 case EntryKind.Shroud:
                 case EntryKind.Structure:
+                case EntryKind.Servo:
                     return true;
                 default:
                     return false;

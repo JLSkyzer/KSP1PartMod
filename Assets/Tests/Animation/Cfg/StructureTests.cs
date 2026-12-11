@@ -150,10 +150,10 @@ namespace KSP1PartMod.Tests.Animation.Cfg
             Assert.IsFalse(ControlLabels.Allowed(without, true));
         }
 
-        [Test] public void Kind_HasBinder_AndIsLast()
+        [Test] public void Kind_HasBinder_AndKeptItsValue()
         {
             Assert.IsTrue(RuntimeKinds.HasBinder(EntryKind.Structure));
-            Assert.AreEqual(EntryKind.Structure, System.Enum.GetValues(typeof(EntryKind)).Cast<EntryKind>().Max(), "appended last: no older value moves");
+            Assert.AreEqual((int)EntryKind.Shroud + 1, (int)EntryKind.Structure, "appended: no older value moves");
         }
 
         // ---- census of the installed game ----

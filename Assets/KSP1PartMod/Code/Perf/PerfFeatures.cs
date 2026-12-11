@@ -71,6 +71,7 @@ namespace KSP1PartMod.Perf
                 case EntryKind.ScienceToggle:
                 case EntryKind.AccelSpring:
                 case EntryKind.LandingBag:
+                case EntryKind.Servo:
                     return PerfFeature.Plugins;
                 case EntryKind.Shroud:
                 case EntryKind.Structure:
