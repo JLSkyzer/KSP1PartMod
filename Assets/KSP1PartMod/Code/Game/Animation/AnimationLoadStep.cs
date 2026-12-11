@@ -88,6 +88,7 @@ namespace KSP1PartMod.Game.Animation
             if (complete)
             {
                 ShroudImport.LogImportSummaryOnce();
+                PartWarnings.LogImportSummaryOnce();
                 NativeModules.LogImportSummaryOnce();
                 B9Overrides.LogImportSummaryOnce();
             }

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.21.0 - 2026-12-11
+
+- **Missing-feature warnings** (`ksp1_missing_warnings`, default true). Some functions of KSP1 parts have no KSP2 equivalent (research labs, environment sensors, EVA surface science, EVA seats, asteroid tools, fuel valves, several Bluedog_DB plugin modules, Starship flaps; robotic servos only as a picture). Such a part now gets ` (!)` after its title and a red line before its description that names what is missing, in French; a part with nothing working and no resource is called decorative. The features this mod switches off in `animations.json` count as missing too. 198 of the 2177 installed parts are marked, 15 of them decorative.
+- The module table (`FeatureTable`) lists every module of the installed parts (a test checks it); a module it does not know is never shown to the player and is named in the `[KSP1PartMod] warnings:` summary line.
+- Only the title and description texts change. Not verified in game yet (that the red colour renders in the VAB tooltip).
+
 ## 0.20.0 - 2026-12-11
 
 - **Visual robotics** (`ksp1_servos`, default true). KSP1's robotic servos (`ModuleRoboticServoHinge`, `ModuleRoboticRotationServo`, `ModuleRoboticServoPiston`, `ModuleRoboticServoRotor`: 28 modules in the installed Breaking Ground and Bluedog_DB parts) have no KSP2 equivalent: Redux imports them as plain parts. Their moving transform now turns, slides or spins when toggled (PAM button and action group): a hinge or rotation servo to `targetAngle`, else its soft limit; a piston to its soft extension; a rotor spins at `rpmLimit`, capped at 120 rpm. Speeds are the mod's choice (30 degrees per second, 0.3 m/s), capped by the cfg's maximum. The state is saved.
