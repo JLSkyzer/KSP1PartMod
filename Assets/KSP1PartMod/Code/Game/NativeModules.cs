@@ -172,6 +172,22 @@ namespace KSP1PartMod.Game
                 Create = () => new LaunchClampImporter(),
                 Summary = LaunchClampImporter.Summary,
             },
+            Decoupler(BdbDecouplerMapping.Anchored),
+            Decoupler(BdbDecouplerMapping.AfterBurn),
+            Decoupler(BdbDecouplerMapping.AnchoredAfterBurn),
+        };
+
+        /// <summary>One Bluedog_DB decoupler module → KSP2's <c>Module_Decouple</c> (<c>ksp1_bdb_decouplers</c>).</summary>
+        private static Converter Decoupler(string ksp1Module) => new Converter
+        {
+            Ksp1Module = ksp1Module,
+            NativeModule = BdbDecouplerMapping.NativeModule,
+            SwitchKey = "ksp1_bdb_decouplers",
+            IsOn = s => s.Ksp1BdbDecouplers,
+            MissingMembers = BdbDecouplerImporter.MissingMembers,
+            Create = () => new BdbDecouplerImporter(),
+            // One summary line for the three: the first gives it, the others give no line.
+            SummaryLines = () => ksp1Module == BdbDecouplerMapping.Anchored ? new[] { BdbDecouplerImporter.Summary() } : new string[0],
         };
 
         /// <summary>A KSP1 wheel module → the KSP2 wheel module of the same role (wheels plan, Task 3): <c>ksp1_wheels</c> and

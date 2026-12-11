@@ -22,7 +22,7 @@ namespace KSP1PartMod
     public class KSP1PartModPlugin : KerbalMod
     {
         public const string ModId = "KSP1PartMod";
-        public const string Version = "0.21.0";
+        public const string Version = "0.22.0";
         public const string AnimationSettingsFile = "animations.json";
 
         private static string _modFolder;
@@ -108,6 +108,7 @@ namespace KSP1PartMod
                 // Before Redux's import, which runs after pre-initialization; the settings are read above.
                 ShroudImport.TryApply(new Harmony(ShroudImport.HarmonyId), ShroudSwitch.Arm(Animations.Enabled, Animations.Ksp1EngineShrouds));
                 PartWarnings.TryApply(new Harmony(PartWarnings.HarmonyId), Animations);
+                DecouplerStaging.TryApply(new Harmony(DecouplerStaging.HarmonyId), Animations);
             }
             catch (Exception e)
             {

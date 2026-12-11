@@ -76,6 +76,7 @@ namespace KSP1PartMod.Game
                 case FeatureTable.Switches.Clamps: return s.Ksp1LaunchClamps;
                 case FeatureTable.Switches.Structural: return s.Enabled && s.Ksp1StructuralNodes;
                 case FeatureTable.Switches.Servos: return s.Enabled && s.Ksp1Servos;
+                case FeatureTable.Switches.BdbDecouplers: return s.Ksp1BdbDecouplers;
                 default: return true;
             }
         };

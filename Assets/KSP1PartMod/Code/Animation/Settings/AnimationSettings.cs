@@ -279,6 +279,9 @@ namespace KSP1PartMod.Animation.Settings
         /// <summary>0.21.0: a red warning on every KSP1 part whose functions are not all reproduced (<c>ksp1_missing_warnings</c>,
         /// default true; false: titles and descriptions as Redux makes them).</summary>
         public bool Ksp1MissingWarnings => _engines0160.MissingWarnings;
+        /// <summary>0.22.0: Bluedog_DB's own decoupler modules become <c>Module_Decouple</c> (<c>ksp1_bdb_decouplers</c>, default
+        /// true; false: those parts never separate, as in 0.21.0).</summary>
+        public bool Ksp1BdbDecouplers => _engines0160.BdbDecouplers;
 
         /// <summary>KSP1 experiment modules become KSP2's <c>Module_ScienceExperiment</c> (<c>ksp1_science</c>, default true).</summary>
         public bool Ksp1Science => _science.Science;
@@ -362,7 +365,7 @@ namespace KSP1PartMod.Animation.Settings
         {
             public bool SepProceduralEngines = true, EngineModesFallback = true, SizeFromNodes = true;
             public bool DefaultRescale = true, LegacyNodeScale = true, ModelPositionRescale = true, WheelRadiusRescale = true;
-            public bool FastTextureLookup = true, StructuralNodes = true, AntennaGating = true, LaunchClamps = true, Servos = true, MissingWarnings = true;
+            public bool FastTextureLookup = true, StructuralNodes = true, AntennaGating = true, LaunchClamps = true, Servos = true, MissingWarnings = true, BdbDecouplers = true;
         }
 
         private readonly Switches0160 _engines0160;
@@ -621,6 +624,7 @@ namespace KSP1PartMod.Animation.Settings
                         case "ksp1_launch_clamps": ReadBool(p, ref engines0160.LaunchClamps, problems); break;
                         case "ksp1_servos": ReadBool(p, ref engines0160.Servos, problems); break;
                         case "ksp1_missing_warnings": ReadBool(p, ref engines0160.MissingWarnings, problems); break;
+                        case "ksp1_bdb_decouplers": ReadBool(p, ref engines0160.BdbDecouplers, problems); break;
                         case "ksp1_science": ReadBool(p, ref science.Science, problems); break;
                         case "science_generate_definitions": ReadBool(p, ref science.GenerateDefinitions, problems); break;
                         case "science_definitions_via_patch_manager": ReadBool(p, ref science.ViaPatchManager, problems); break;

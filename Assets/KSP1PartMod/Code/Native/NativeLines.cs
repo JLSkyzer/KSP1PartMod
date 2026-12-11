@@ -24,6 +24,9 @@ namespace KSP1PartMod.Native
 
         public static string PartNote(string part, string note) => Prefix + part + ": " + note;
 
+        public static string BdbDecouplerSummary(int parts) =>
+            Prefix + $"BDB decouplers: {parts} part(s) got {BdbDecouplerMapping.NativeModule}; the automatic release after a burn is not reproduced";
+
         public static string LaunchClampSummary(int parts) =>
             Prefix + $"launch clamps: {parts} part(s) got {LaunchClampMapping.NativeModule} (omni decoupler on the surface node, no ejection push); "
             + "not reproduced: the stretching tower and the release animation";

@@ -35,6 +35,7 @@ namespace KSP1PartMod.Native.Warnings
             public const string Clamps = "launch_clamps";
             public const string Structural = "structural_nodes";
             public const string Servos = "servos";
+            public const string BdbDecouplers = "bdb_decouplers";
         }
 
         public struct Entry
@@ -114,8 +115,11 @@ namespace KSP1PartMod.Native.Warnings
             Add(Support.Missing, "Conduite de carburant", null, "CModuleFuelLine");
             Add(Support.Missing, "Jambe de force", null, "CModuleStrut");
             Add(Support.Missing, "Chaleur des réacteurs", null, "ModuleCoreHeat");
-            Add(Support.Missing, "Largage ou découplage automatique", null, "ModuleBdbDecoupleAfterBurn", "ModuleBdbAnchoredDecoupleAfterBurn",
-                "ModuleBdbJettison", "ModuleBdbAtlasBoosterSkirt", "ModuleAnchoredDecouplerBdb");
+            Add(Support.Ours, "Découpleur", Switches.BdbDecouplers, "ModuleAnchoredDecouplerBdb");
+            Add(Support.Partial, "Découplage après combustion : à la main ou par l'étagement", Switches.BdbDecouplers, "ModuleBdbDecoupleAfterBurn",
+                "ModuleBdbAnchoredDecoupleAfterBurn");
+            Add(Support.Missing, "Largage de caches et de panneaux", null, "ModuleBdbJettison");
+            Add(Support.Missing, "Largage automatique de la jupe (le découpleur reste manuel)", null, "ModuleBdbAtlasBoosterSkirt");
             Add(Support.Missing, "Allumage ou séquence automatique", null, "ModuleBdbSequentialFire", "ModuleBdbLesController", "ModuleBdbMercuryLES",
                 "ModuleBdbCutDrogue");
             Add(Support.Missing, "Bras robotique", null, "ModuleRobotArmScanner");

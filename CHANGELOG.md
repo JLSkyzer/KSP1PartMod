@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.22.0 - 2026-12-11
+
+- **Fixed: Bluedog_DB decouplers that never separated** (`ksp1_bdb_decouplers`, default true). Redux only recognises the stock decoupler module names, so a part whose only decoupler is one of BDB's own had none at all. Eight installed parts: the radial decouplers `bluedog_RadialDecoupler_Medium` and `_Mini`, the Castor and Castor 4A radial decouplers, the two Atlas V booster decouplers, the S-IVB ullage motor and the Gemini B adapter module. They now have a KSP2 `Module_Decouple` (omni for the radial ones, with the cfg's `ejectionForce`), a decoupler stage and, for radial ones, the radial staging icon. The Atlas V SRM decoupler has two such modules: the surface one is kept (it leaves the core with the booster). A part that also has a stock decoupler is left to Redux.
+- **Fixed: launch clamps had no stage type** (0.19.0): Redux's stage inference does not know `LaunchClamp` either; the clamp now gets a decoupler stage.
+- **Not reproduced**: the automatic release after a burn, BDB's jettisonable covers and panels, and the automatic booster skirt release (the skirts' stock decoupler works by hand). The missing-feature warnings say so.
+- Not verified in game.
+
 ## 0.21.0 - 2026-12-11
 
 - **Missing-feature warnings** (`ksp1_missing_warnings`, default true). Some functions of KSP1 parts have no KSP2 equivalent (research labs, environment sensors, EVA surface science, EVA seats, asteroid tools, fuel valves, several Bluedog_DB plugin modules, Starship flaps; robotic servos only as a picture). Such a part now gets ` (!)` after its title and a red line before its description that names what is missing, in French; a part with nothing working and no resource is called decorative. The features this mod switches off in `animations.json` count as missing too. 198 of the 2177 installed parts are marked, 15 of them decorative.
